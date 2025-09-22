@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Gaming App</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDK Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <style>
+        /* CSS কোড শুরু */
+        :root {
+            --dark-red: #8d0801;
+            --primary-red: #d90429;
+            --button-color-start: #ffd700; /* Gold */
+            --button-color-end: #fca311;   /* Darker Gold */
+            --button-text-color: #2b2d42;
+            --text-light: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .page-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+            color: var(--text-light);
+            padding: 20px;
+            box-sizing: border-box;
+            
+            /* গেমিং ইমেজ এবং রেড ওভারলে সহ ব্যাকগ্রাউন্ড */
+            background: linear-gradient(rgba(141, 8, 1, 0.85), rgba(217, 4, 41, 0.85)), url('https://images.pexels.com/photos/7915228/pexels-photo-7915228.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+        }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* অ্যানিমেটেড ডাউনলোড আইকন */
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: bounce 2s infinite; /* অ্যানিমেশন যোগ করা হলো */
+        }
+        .app-icon svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--text-light);
+            filter: drop-shadow(0 0 10px var(--button-color-start));
+        }
+
+        /* বাউন্স অ্যানিমেশন */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px var(--shadow-color);
+        }
+
+        p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 400px;
+        }
+
+        /* ফ্লোটিং ডাউনলোড বাটন */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 35px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--button-text-color); /* বাটনের টেক্সট কালার পরিবর্তন */
+            background: linear-gradient(45deg, var(--button-color-start), var(--button-color-end));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .floating-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--button-text-color);
+        }
+
+        /* বাটনের লোডিং অবস্থা */
+        .floating-btn.loading {
+            cursor: not-allowed;
+            background: #777;
+            box-shadow: none;
+            color: #ccc;
+        }
+        .floating-btn.loading svg {
+            fill: #ccc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HTML কোড শুরু -->
+    <div class="page-container">
+        <div class="content-box">
+            <div class="app-icon">
+                <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>
+            </div>
+            <h1>Pro Gamer Zone</h1>
+            <p>সেরা গেমিং অভিজ্ঞতার জন্য এখনই আমাদের অ্যাপটি ডাউনলোড করুন!</p>
+        </div>
+    </div>
+
+    <!-- ফ্লোটিং বাটন -->
+    <button id="download-btn" class="floating-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+        <span>Download</span>
+    </button>
+    
+
+    <script>
+        // JavaScript কোড শুরু
+
+        // আপনার Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyAc78M_nj7kJtnRCTqdEdWsiMQeq4oSuDc", // আপনার নিজের apiKey ব্যবহার করুন
+            authDomain: "spin-199a1.firebaseapp.com",
+            databaseURL: "https://spin-199a1-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "spin-199a1",
+            storageBucket: "spin-199a1.appspot.com",
+            messagingSenderId: "201888892362",
+            appId: "1:201888892362:android:ba9ef620319f85b56ebb33"
+        };
+
+        // Firebase শুরু করা
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // DOM উপাদান ধরা
+        const downloadButton = document.getElementById('download-btn');
+        const buttonText = downloadButton.querySelector('span');
+
+        // ডাউনলোড বাটনে ক্লিক ইভেন্ট যোগ করা
+        downloadButton.addEventListener('click', () => {
+            // বাটনকে লোডিং অবস্থায় সেট করা
+            downloadButton.classList.add('loading');
+            buttonText.textContent = 'Loading...';
+            downloadButton.disabled = true;
+
+            // Firebase থেকে URL আনার জন্য রেফারেন্স তৈরি করা
+            const appUrlRef = database.ref('Ddownlod/Url'); // আপনার অনুরোধ অনুযায়ী পাথ পরিবর্তন করা হয়েছে
+
+            // .once() ব্যবহার করে একবার ডেটা আনা
+            appUrlRef.once('value')
+                .then((snapshot) => {
+                    if (snapshot.exists() && snapshot.val()) {
+                        const downloadUrl = snapshot.val();
+                        // নতুন ট্যাবে URL ওপেন করা
+                        window.open(downloadUrl, '_blank');
+                    } else {
+                        // যদি URL না পাওয়া যায়
+                        alert("দুঃখিত, ডাউনলোড লিঙ্কটি এখন উপলব্ধ নেই।");
+                    }
+                })
+                .catch((error) => {
+                    // যদি কোনো এরর হয়
+                    console.error("Error fetching download link:", error);
+                    alert("লিঙ্কটি আনতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+                })
+                .finally(() => {
+                    // সফল হোক বা ব্যর্থ, বাটনকে আগের অবস্থায় ফিরিয়ে আনা
+                    downloadButton.classList.remove('loading');
+                    buttonText.textContent = 'Download';
+                    downloadButton.disabled = false;
+                });
+        });
+
+    </script>
+
+</body>
+</html>
